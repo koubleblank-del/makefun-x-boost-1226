@@ -15,8 +15,9 @@ for (const post of data.posts) {
   if (typeof post !== "string" || !/^https:\/\/x\.com\/BlankKouble\/status\/\d+$/.test(post)) {
     throw new Error(`bad post url: ${String(post)}`);
   }
-  if (seen.has(post)) throw new Error(`duplicate post url: ${post}`);
-  seen.add(post);
+  const statusId = post.slice(post.lastIndexOf("/") + 1);
+  if (seen.has(statusId)) throw new Error(`duplicate post id: ${statusId}`);
+  seen.add(statusId);
 }
 mkdirSync(outputDir, { recursive: true });
 copyFileSync(postsFile, join(outputDir, "POSTS.json"));
